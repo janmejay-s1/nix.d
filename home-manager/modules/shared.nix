@@ -114,6 +114,20 @@ in
     ];
   };
 
+  programs.yazi = {
+    enable = true;
+    enableZshIntegration = false;
+    shellWrapperName = "y";
+    plugins.toggle-pane = pkgs.yaziPlugins.toggle-pane;
+    settings = {
+      mgr.ratio = [ 1 3 5 ];
+      preview = { max_width = 2560; max_height = 2560; };
+    };
+    keymap.mgr.prepend_keymap = [
+      { on = "T"; run = "plugin toggle-pane max-preview"; desc = "Maximize preview"; }
+    ];
+  };
+
   home.packages = with pkgs; [
     sops
     rustup
@@ -126,7 +140,6 @@ in
     tree
     fd
     delta
-    yazi
     watch
     nodejs
     opencode
