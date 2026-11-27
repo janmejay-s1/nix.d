@@ -112,6 +112,19 @@
           nixvim.homeModules.nixvim
         ];
       };
+
+      rvm-home-cfg = email: home-manager.lib.homeManagerConfiguration {
+        pkgs = pkgsl;
+        extraSpecialArgs = { inherit inputs email; user = "user"; ai = "copilot"; };
+        modules = [
+          ({ ... }: {
+            home.username = "user";
+            home.homeDirectory = "/home/user";
+          })
+          ./home-manager/headless_linux.nix
+          nixvim.homeModules.nixvim
+        ];
+      };
     in {
 
       # build: 'nixos-rebuild --flake .#the-hostname'
@@ -125,6 +138,14 @@
         # bvmp = personal (no zscalar); bvmw = work/js1 (zscalar CA trust).
         bvmp = bvm-cfg [ ];
         bvmw = bvm-cfg [ ./nixos/zscalar.nix ];
+
+        # Headless x86_64 dev VM that already runs NixOS (nothing lima-specific).
+        # Imports the VM's own /etc/nixos config, so rebuild with --impure.
+        rvm = nixpkgs.lib.nixosSystem {
+          system = linuxSystem;
+          specialArgs = { inherit inputs; };
+          modules = [ ./nixos/rvm/configuration.nix ];
+        };
       };
 
       darwinConfigurations = {
@@ -149,6 +170,8 @@
         # lima@bvmp = personal email; lima@bvmw = work email (match the nixos variant).
         "lima@bvmp" = bvm-home-cfg { hostUser = "janmejay"; email = "singh.janmejay@gmail.com"; };
         "lima@bvmw" = bvm-home-cfg { hostUser = "janmejay.singh"; email = "janmejay.singh@sentinelone.com"; };
+
+        "user@rvm" = rvm-home-cfg "janmejay.singh@sentinelone.com";
       };
 
       devShells = (import ./modules/shells.nix {nixpkgs = nixpkgs;}).devShells;
