@@ -4,7 +4,6 @@
   networking.computerName = host;
   networking.hostName = host;
   environment.systemPackages = with pkgs; [
-    obsidian
     google-chrome
     git
     wezterm
