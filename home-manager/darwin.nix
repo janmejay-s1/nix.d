@@ -6,5 +6,6 @@
   imports = [ ./modules  ];
   
   osx.enable = true;
+  tor.enable = true;
   nixvim.enable = true;
 }

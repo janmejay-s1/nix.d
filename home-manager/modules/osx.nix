@@ -183,6 +183,10 @@ in
       warpd
     ];
 
+    # Spotlight/Launchpad ignore symlinked .app bundles; real copies get indexed.
+    targets.darwin.linkApps.enable = false;
+    targets.darwin.copyApps.enable = true;
+
     home.file = {
       ".config/karabiner/karabiner.json".source = karabinerJson;
       ".config/aerospace/aerospace.toml".source = aerospaceToml;

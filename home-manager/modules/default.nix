@@ -7,6 +7,7 @@
     ./linux-headless.nix
     ./linux-workstation.nix
     ./osx.nix
+    ./tor.nix
     ./nixvim.nix
   ];
 }
