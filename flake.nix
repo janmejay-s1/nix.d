@@ -163,6 +163,7 @@
         "janmejay@js1" = home-mgr-cfg-d { user = "janmejay.singh"; email = "janmejay.singh@sentinelone.com"; ai = "copilot"; addons = [
           ./home-manager/addons/zscalar.nix
           { nixvim.telescope = { layout = "vertical"; previewSize = 0.7; }; }
+          ({ lib, ... }: { programs.zsh.initContent = lib.mkAfter "export CDPATH=$CDPATH:~/rs"; })
         ]; };
 
         # Lima build VM: guest user `lima`, home /home/lima (pinned in lima/bvm.yaml).

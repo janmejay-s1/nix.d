@@ -364,6 +364,8 @@ in{
               jsonnet_ls.enable = true;
               bashls.enable = true;
               helm_ls.enable = true;
+              ts_ls.enable = true;
+              biome.enable = true;
             };
             keymaps = {
               silent = true;
