@@ -119,12 +119,16 @@ in
     enableZshIntegration = false;
     shellWrapperName = "y";
     plugins.toggle-pane = pkgs.yaziPlugins.toggle-pane;
+    plugins.extract-here = ../../dots/yazi/extract-here.yazi;
     settings = {
       mgr.ratio = [ 1 3 5 ];
       preview = { max_width = 2560; max_height = 2560; };
     };
     keymap.mgr.prepend_keymap = [
       { on = "T"; run = "plugin toggle-pane max-preview"; desc = "Maximize preview"; }
+      { on = "e"; run = "plugin extract-here"; desc = "Extract archive into sibling dir and enter it"; }
+      { on = [ "," "d" ]; run = "sort alphabetical --dir-first=no"; desc = "Sort: mix dirs and files"; }
+      { on = [ "," "D" ]; run = "sort alphabetical --dir-first"; desc = "Sort: dirs first"; }
     ];
   };
 
@@ -147,6 +151,7 @@ in
     lima
     gh
     lnav
+    libarchive
   ];
 
   programs.zsh = {
