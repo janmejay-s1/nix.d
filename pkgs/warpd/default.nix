@@ -12,8 +12,8 @@ let
     src = fetchFromGitHub {
       owner = "janmejay";
       repo = "warpd";
-      rev = "80a22be90bee44debee6137e2c5f9ebec49f7260";
-      hash = "sha256-RXJ4CY1qbZ9ePhYMecAFPBrgSzpxem5cvkdVa3qLu6Y=";
+      rev = "9b71505c070a4e232a0a4afd5f22bb566f87f2ee";
+      hash = "sha256-NvvKoIStWt5bkMGBr5O2IzRGIUeF/h0SXYnr56gqAt0=";
     };
 
     buildInputs = with pkgs; [
