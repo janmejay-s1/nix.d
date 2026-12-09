@@ -14,3 +14,4 @@ copy_and_exit: esc y
 scroll_down: S-j
 scroll_up: S-k
 enable_action_log: 1
+active_screen_command: /run/current-system/sw/bin/aerospace list-monitors --focused --format '%{monitor-appkit-nsscreen-screens-id}' 2>/dev/null
