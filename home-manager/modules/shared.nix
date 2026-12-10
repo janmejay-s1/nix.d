@@ -146,7 +146,6 @@ in
     delta
     watch
     nodejs
-    opencode
     claude-code
     lima
     gh
