@@ -1,4 +1,4 @@
-{ pkgs, user, host, ... }:
+{ pkgs, user, host, inputs, ... }:
 {
   nixpkgs.config.allowUnfree = true;
   networking.computerName = host;
@@ -6,7 +6,7 @@
   environment.systemPackages = with pkgs; [
     google-chrome
     git
-    wezterm
+    inputs.nixpkgs-wezterm.legacyPackages.${pkgs.stdenv.hostPlatform.system}.wezterm
     alacritty
     ghostty-bin
     neovim

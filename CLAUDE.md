@@ -74,6 +74,17 @@ flake.nix              # Main entry point defining all outputs
 - `dev_utils` - Fetched from janmejay's dev_utils repo, provides shell configs, jq helpers, and custom scripts
 - Custom packages in `pkgs/` are built from external sources (warpd fork, copyq, find-cursor)
 
+## Temporary pins
+
+Packages pinned to an older nixpkgs because the current rev has no cached binary. After every `nix flake update`, check each one and remove the pin if the main `nixpkgs` now has a cached build. Remove the entry here once its pin is gone.
+
+- **wezterm** (pinned 2026-12-28): input `nixpkgs-wezterm` in `flake.nix`, used in `darwin/base.nix`. Hydra build of `wezterm-0-unstable-2026-12-21` failed on aarch64-darwin. Check with:
+  ```bash
+  nix path-info --store https://cache.nixos.org \
+    $(nix eval --raw .#darwinConfigurations.jpl.pkgs.wezterm.outPath)
+  ```
+  If it prints the path, unpin: drop the `nixpkgs-wezterm` input, restore plain `wezterm` in `darwin/base.nix`, and run `nix flake lock` to prune it from `flake.lock`.
+
 ## Secrets
 
 Uses SOPS with age encryption. Configuration in `.sops.yaml`, secrets in `secrets/` directory.

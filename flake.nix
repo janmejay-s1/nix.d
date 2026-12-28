@@ -3,6 +3,9 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Temporary: wezterm fails to build on aarch64-darwin at newer revs (no cached
+    # binary). See "Temporary pins" in CLAUDE.md.
+    nixpkgs-wezterm.url = "github:NixOS/nixpkgs/a2bc81dfa2ad8a28beb277984ff7902f7d24755c";
     nix-darwin = {
       url = "github:LnL7/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
