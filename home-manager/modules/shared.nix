@@ -162,7 +162,9 @@ in
     DEFAULT_USER=${user}
     prompt_context() {
       if (( $SHLVL > 1 )) ; then
-        n=$(echo $name | sed -re "s/,.+//")
+        n=''${SHELL_NAME:-$(echo $name | sed -re "s/,.+//")}
+        s=''${(P)SHELL_NAME_SUFFIX_VAR}
+        [[ -n $s ]] && n="$n/$s"
         prompt_segment white black "$n/$SHLVL"
       fi
     }

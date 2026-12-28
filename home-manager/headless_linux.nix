@@ -16,7 +16,10 @@
   # mkAfter runs this after oh-my-zsh has loaded the theme and set PROMPT.
   programs.zsh.initContent = lib.mkAfter ''
     if (( SHLVL > 1 )); then
-      PROMPT="%K{white}%F{black} ''${name%%,*}/''${SHLVL} %f%k''${PROMPT}"
+      label="''${SHELL_NAME:-''${name%%,*}}"
+      suffix="''${(P)SHELL_NAME_SUFFIX_VAR}"
+      [[ -n $suffix ]] && label="$label/$suffix"
+      PROMPT="%K{white}%F{black} ''${label}/''${SHLVL} %f%k''${PROMPT}"
     fi
   '';
 }
