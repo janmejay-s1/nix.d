@@ -151,6 +151,7 @@ in
     gh
     lnav
     libarchive
+    coreutils
   ];
 
   programs.zsh = {

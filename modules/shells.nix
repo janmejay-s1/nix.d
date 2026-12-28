@@ -8,10 +8,10 @@ in {
        p = nixpkgs.legacyPackages.${system};
        scalyr = p.stdenv.mkDerivation {
          pname = "scalyr-tool";
-         version = "master";
+         version = "fef806e";
          src = p.fetchurl {
-           url = "https://raw.githubusercontent.com/scalyr/scalyr-tool/master/scalyr";
-           sha256 = "1bqbkpy6a5lrw2yi4rd8k75760xj6kv0qjabwy26v9smj0sl1pk6";
+           url = "https://raw.githubusercontent.com/scalyr/scalyr-tool/fef806ed02136dd421f51c571fc1a35cd0afd604/scalyr";
+           hash = "sha256-Mo91ptRi80ZI0447VMGppSeKPRjAhxV7Cqtva1Lvrfc=";
          };
          dontUnpack = true;
          nativeBuildInputs = [ p.makeWrapper ];
