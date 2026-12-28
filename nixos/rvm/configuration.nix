@@ -1,11 +1,20 @@
 { pkgs, lib, inputs, ... }:
-{
+let
+  impure = builtins ? currentSystem;
+in {
   # Boot, filesystems, users and stateVersion stay owned by the VM's existing
   # config; this module only layers the shared dev-VM setup on top of it.
-  imports = [
+  # Pure eval (e.g. `nix flake check`) can't read /etc/nixos, so stand in just
+  # enough to evaluate; real rebuilds use --impure and never see these stubs.
+  imports = if impure then [
     /etc/nixos/hardware-configuration.nix
     /etc/nixos/configuration.nix
-  ];
+  ] else [{
+    warnings = [ "rvm evaluated in pure mode with stub boot/fs config; rebuild with --impure." ];
+    fileSystems."/" = { device = "/dev/disk/by-label/nixos"; fsType = "ext4"; };
+    boot.loader.grub.enable = false;
+    system.stateVersion = lib.trivial.release;
+  }];
 
   networking.hostName = lib.mkDefault "rvm";
 
