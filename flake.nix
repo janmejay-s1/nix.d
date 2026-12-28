@@ -149,7 +149,7 @@
       };
 
       darwinConfigurations = {
-        jpl = darwin-cfg { user = "janmejay"; host = "jpl"; addons = []; };
+        jpl = darwin-cfg { user = "janmejay"; host = "jpl"; addons = [./darwin/appstore.nix]; };
         js1 = darwin-cfg { user = "janmejay.singh"; host = "HV9JX62PP7"; addons = [./darwin/zscalar.nix];};
       };	
 

@@ -2,7 +2,7 @@
 let
   dev-utils = builtins.fetchGit {
     url = "https://github.com/janmejay/dev_utils.git";
-    rev = "0af3519cb9841155e9620e38fc1dab4d09ccd527";
+    rev = "ca01387f687df184601f49dcdfffff5201b5b270";
     submodules = true;
     ref = "master";
   };
