@@ -3,8 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # Temporary: wezterm fails to build on aarch64-darwin at newer revs (no cached
-    # binary). See "Temporary pins" in CLAUDE.md.
+    # Temporary: wezterm (aarch64-darwin) and colima's gfxstream dep have no cached
+    # binary at newer revs. See "Temporary pins" in CLAUDE.md.
     nixpkgs-wezterm.url = "github:NixOS/nixpkgs/a2bc81dfa2ad8a28beb277984ff7902f7d24755c";
     nix-darwin = {
       url = "github:LnL7/nix-darwin/master";
@@ -128,6 +128,7 @@
           nixvim.homeModules.nixvim
         ];
       };
+      shells = import ./modules/shells.nix {nixpkgs = nixpkgs; nixpkgs-wezterm = inputs.nixpkgs-wezterm;};
     in {
 
       # build: 'nixos-rebuild --flake .#the-hostname'
@@ -178,6 +179,7 @@
         "user@rvm" = rvm-home-cfg "janmejay.singh@sentinelone.com";
       };
 
-      devShells = (import ./modules/shells.nix {nixpkgs = nixpkgs;}).devShells;
+      devShells = shells.devShells;
+
    };
 }

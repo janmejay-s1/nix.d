@@ -83,7 +83,14 @@ Packages pinned to an older nixpkgs because the current rev has no cached binary
   nix path-info --store https://cache.nixos.org \
     $(nix eval --raw .#darwinConfigurations.jpl.pkgs.wezterm.outPath)
   ```
-  If it prints the path, unpin: drop the `nixpkgs-wezterm` input, restore plain `wezterm` in `darwin/base.nix`, and run `nix flake lock` to prune it from `flake.lock`.
+  If it prints the path, unpin: drop the `nixpkgs-wezterm` input, restore plain `wezterm` in `darwin/base.nix`, and run `nix flake lock` to prune it from `flake.lock` (only once the colima pin below is also gone, since it shares the input).
+
+- **colima** (pinned 2026-12-28): reuses the `nixpkgs-wezterm` input, via `pinned.colima` in the `s1` shell in `modules/shells.nix`. Current `colima` pulls krunkit → libkrun-efi → rutabaga_gfx → gfxstream, and `gfxstream-0.1.2` fails to build on aarch64-darwin with no cached binary. Check with:
+  ```bash
+  nix path-info --store https://cache.nixos.org \
+    $(nix eval --raw nixpkgs#legacyPackages.aarch64-darwin.gfxstream.outPath)
+  ```
+  If it prints the path, restore plain `colima` in `modules/shells.nix` and drop the `pinned` binding and `nixpkgs-wezterm` arg.
 
 ## Secrets
 

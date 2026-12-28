@@ -1,11 +1,10 @@
-{ nixpkgs, ...}: 
+{ nixpkgs, nixpkgs-wezterm, ...}: 
 let
   eachSystem = nixpkgs.lib.genAttrs [ "aarch64-darwin" "x86_64-linux" ];
-in {
-  devShells = 
-    eachSystem (system: 
+  perSystem = system:
      let
        p = nixpkgs.legacyPackages.${system};
+       pinned = nixpkgs-wezterm.legacyPackages.${system};
        scalyr = p.stdenv.mkDerivation {
          pname = "scalyr-tool";
          version = "fef806e";
@@ -63,11 +62,12 @@ in {
              ]))
             ssm-session-manager-plugin
             socat
-            colima
+            pinned.colima
             docker
             docker-compose
             pstree
             jwt-cli
+            kubelogin-oidc
           ] ++ (with p.python313Packages; [
             tox
             boto3
@@ -78,6 +78,8 @@ in {
             pysocks
           ]) ++ [ waiting ];
      in {
+      inherit work_pkgs;
+      shells = {
         amm = p.mkShell {
           packages = [ p.ammonite_2_13 ];
         };
@@ -176,6 +178,7 @@ in {
           shellHook = ''
             export KUBECONFIG=$HOME/.kube/ob-dev-config
             export AWS_PROFILE=ob-dev
+            PATH=$PATH:~/ob/app1/common/kubectl-observo
             exec ${if system == "aarch64-darwin" then "/bin/zsh" else "$HOME/.nix-profile/bin/zsh"}
           '';
           buildInputs = [
@@ -203,7 +206,6 @@ in {
           hardeningDisable = [ "all" ];
           packages = work_pkgs ++ [
             p.postgresql
-            p.kubelogin-oidc
             scalyr
           ];
           shellHook = ''
@@ -214,5 +216,9 @@ in {
             exec ${if system == "aarch64-darwin" then "/bin/zsh" else "$HOME/.nix-profile/bin/zsh"}
           '';
         };
-    });
+      };
+    };
+in {
+  devShells = eachSystem (system: (perSystem system).shells);
+  workPkgs = eachSystem (system: (perSystem system).work_pkgs);
 }
